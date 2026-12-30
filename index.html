@@ -237,6 +237,12 @@
   .thumb.tier3 svg.art{filter:saturate(1.9) contrast(1.15) hue-rotate(-12deg) drop-shadow(0 4px 6px rgba(0,0,0,.45)); transform:scale(1.16);}
   .speed-badge{position:absolute;right:2px;bottom:2px;background:#ff3d4f;color:#fff;font-family:var(--big);
     font-size:13px;padding:1px 7px;border-radius:99px;border:2px solid var(--ink);}
+  .season-pick{display:flex;gap:10px;justify-content:center;margin:14px 0 4px;}
+  .season-btn{flex:1;max-width:150px;border:3px solid var(--ink);border-radius:18px;padding:10px 4px;
+    font-family:var(--big);font-size:22px;color:var(--ink);box-shadow:0 4px 0 var(--ink);cursor:pointer;}
+  .season-btn span{display:block;font-size:18px;}
+  .season-btn small{display:block;font-family:var(--text);font-size:12px;font-weight:700;}
+  .season-btn.summer{background:#8cf05c;} .season-btn.autumn{background:#ffb31f;} .season-btn.winter{background:#aee6ff;}
   .shop-head{flex-wrap:wrap; display:flex; align-items:center; justify-content:space-between; gap:10px; margin:8px 0 10px;}
   #nextJobBtn{font-size:clamp(1.15rem,5.6cqw,1.6rem);}
   .shop-head .section-label{margin:0; font-size:34px; color:#fff; -webkit-text-stroke:7px var(--ink); paint-order:stroke fill;}
@@ -441,6 +447,11 @@
           Get Paid
         </div>
       </div>
+      <div class="season-pick" role="group" aria-label="Choose season">
+        <button class="season-btn summer" data-season="summer">☀<span>Summer</span><small>Mow grass</small></button>
+        <button class="season-btn autumn" data-season="autumn">🍂<span>Autumn</span><small>Rake leaves</small></button>
+        <button class="season-btn winter" data-season="winter">❄<span>Winter</span><small>Plow snow</small></button>
+      </div>
       <div class="btn-row">
         <button class="btn primary" id="playBtn" data-primary>Play</button>
         <div class="btn-row">
@@ -458,8 +469,8 @@
       <button class="btn primary" id="nextJobBtn" data-primary>Next Job →</button>
       <div class="season-tabs" id="seasonTabs" role="tablist" aria-label="Season sections">
         <button class="season-tab" data-season="summer" role="tab">Summer<small>Jobs 1–15</small></button>
-        <button class="season-tab" data-season="autumn" role="tab">Autumn<small>Jobs 16–30</small></button>
-        <button class="season-tab" data-season="winter" role="tab">Winter<small>Jobs 31–45</small></button>
+        <button class="season-tab" data-season="autumn" role="tab">Autumn<small>Jobs 1–15</small></button>
+        <button class="season-tab" data-season="winter" role="tab">Winter<small>Jobs 1–15</small></button>
       </div>
       <div class="section-label" id="mapSeasonLabel">Summer Jobs</div>
       <div class="level-grid" id="levelGrid"></div>
@@ -2765,6 +2776,15 @@ function setSound(on, skipSave){
 }
 $("playBtn").addEventListener("click", function(){ if (!G.ready) return; audio(); sClick(); openIntro(nextPlayLevel()); });
 $("garageBtn").addEventListener("click", function(){ if (!G.ready) return; audio(); sClick(); openMap(); });
+document.querySelectorAll(".season-btn").forEach(function(b){
+  b.addEventListener("click", function(){
+    if (!G.ready) return; audio(); sClick();
+    var si = SEASONS.indexOf(b.dataset.season);
+    G.mapSeason = b.dataset.season;
+    var n = Math.min(G.seasonUnlocked[si], si*15+15);
+    openIntro(n);
+  });
+});
 $("mapBackBtn").addEventListener("click", function(){
   sClick();
   G.playing = false; G.paused = false; engine(0);
